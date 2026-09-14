@@ -3,7 +3,7 @@
  * Plugin Name:       Review & Affiliate Blocks Suite
  * Plugin URI:        https://example.com/review-affiliate-blocks
  * Description:       A modern suite of Gutenberg blocks for review sites: Tables, Callouts (Disclosures & Logs), Verification Trust Badges, and Quick Picks Grids.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Author:            Mahfujur Rahman
  * License:           GPL-2.0+
  * Text Domain:       my-custom-plugin
@@ -150,6 +150,48 @@ function mcp_proxy_iptv_packages( $request ) {
  * Integrate Custom FAQ Block with Rank Math SEO Schema.
  * This ensures Rank Math detects our custom FAQ block and includes it in its SEO analysis and JSON-LD graph.
  */
+function mcp_extract_faq_schema_recursive( $blocks, &$faq_items ) {
+	foreach ( $blocks as $block ) {
+		if ( 'my-custom-plugin/faq' === $block['blockName'] ) {
+			$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
+			$enable_schema = isset( $attrs['enableSchema'] ) ? $attrs['enableSchema'] : true;
+			
+			if ( $enable_schema && ! empty( $attrs['items'] ) && is_array( $attrs['items'] ) ) {
+				foreach ( $attrs['items'] as $item ) {
+					$q = isset( $item['question'] ) ? wp_strip_all_tags( $item['question'] ) : '';
+					$a = isset( $item['answer'] ) ? wp_strip_all_tags( $item['answer'] ) : '';
+					
+					if ( empty( $a ) && ! empty( $q ) ) {
+						$default_answers = array(
+							'What payment methods do you accept?' => 'We accept all major credit and debit cards (Visa, MasterCard, American Express), PayPal, Apple Pay, Google Pay, and secure bank transfers.',
+							'Can I change my plan later?' => 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and any remaining balance is automatically prorated.',
+							'Is there a refund policy?' => 'Yes! We offer an unconditional 30-day money-back guarantee. If you\'re not completely satisfied, simply reach out to our support team for a full refund.',
+							'Is it possible to modify my subscription later?' => 'Absolutely. You can update billing details, change renewal frequencies, or pause your subscription directly from your customer dashboard at any time.'
+						);
+						if ( isset( $default_answers[ $item['question'] ] ) ) {
+							$a = $default_answers[ $item['question'] ];
+						}
+					}
+
+					if ( $q && $a ) {
+						$faq_items[] = array(
+							'@type'          => 'Question',
+							'name'           => $q,
+							'acceptedAnswer' => array(
+								'@type' => 'Answer',
+								'text'  => $a,
+							),
+						);
+					}
+				}
+			}
+		}
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			mcp_extract_faq_schema_recursive( $block['innerBlocks'], $faq_items );
+		}
+	}
+}
+
 function mcp_rankmath_faq_schema( $data, $jsonld ) {
 	if ( ! is_singular() ) {
 		return $data;
@@ -163,49 +205,7 @@ function mcp_rankmath_faq_schema( $data, $jsonld ) {
 	$faq_items = array();
 	$blocks    = parse_blocks( $post->post_content );
 
-	$find_faqs = function( $blocks ) use ( &$find_faqs, &$faq_items ) {
-		foreach ( $blocks as $block ) {
-			if ( 'my-custom-plugin/faq' === $block['blockName'] ) {
-				$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
-				$enable_schema = isset( $attrs['enableSchema'] ) ? $attrs['enableSchema'] : true;
-				
-				if ( $enable_schema && ! empty( $attrs['items'] ) && is_array( $attrs['items'] ) ) {
-					foreach ( $attrs['items'] as $item ) {
-						$q = isset( $item['question'] ) ? wp_strip_all_tags( $item['question'] ) : '';
-						$a = isset( $item['answer'] ) ? wp_strip_all_tags( $item['answer'] ) : '';
-						
-						// Fallback for default answers
-						if ( empty( $a ) && ! empty( $q ) ) {
-							$default_answers = array(
-								'What payment methods do you accept?' => 'We accept all major credit and debit cards (Visa, MasterCard, American Express), PayPal, Apple Pay, Google Pay, and secure bank transfers.',
-								'Can I change my plan later?' => 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and any remaining balance is automatically prorated.',
-								'Is there a refund policy?' => 'Yes! We offer an unconditional 30-day money-back guarantee. If you\'re not completely satisfied, simply reach out to our support team for a full refund.',
-								'Is it possible to modify my subscription later?' => 'Absolutely. You can update billing details, change renewal frequencies, or pause your subscription directly from your customer dashboard at any time.'
-							);
-							if ( isset( $default_answers[ $item['question'] ] ) ) {
-								$a = $default_answers[ $item['question'] ];
-							}
-						}
-
-						if ( $q && $a ) {
-							$faq_items[] = array(
-								'@type'          => 'Question',
-								'name'           => $q,
-								'acceptedAnswer' => array(
-									'@type' => 'Answer',
-									'text'  => $a,
-								),
-							);
-						}
-					}
-				}
-			}
-			if ( ! empty( $block['innerBlocks'] ) ) {
-				$find_faqs( $block['innerBlocks'] );
-			}
-		}
-	};
-	$find_faqs( $blocks );
+	mcp_extract_faq_schema_recursive( $blocks, $faq_items );
 
 	if ( ! empty( $faq_items ) ) {
 		if ( ! isset( $data['FAQPage'] ) ) {
