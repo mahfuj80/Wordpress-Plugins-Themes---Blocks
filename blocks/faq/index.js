@@ -850,7 +850,8 @@
         'div',
         Object.assign( {}, blockProps, {
           'data-behavior': behavior,
-          'data-initial': initialState
+          'data-initial': initialState,
+          'data-schema': ( schemaData ? JSON.stringify( schemaData ) : '' )
         } ),
 
         // Section Header
@@ -932,13 +933,7 @@
           } )
         ),
 
-        // Google FAQPage Schema.org Script
-        schemaData && el( 'script', {
-          type: 'application/ld+json',
-          dangerouslySetInnerHTML: {
-            __html: JSON.stringify( schemaData )
-          }
-        } )
+        // Google FAQPage Schema.org Script is injected via view.js using data-schema attribute
       );
     }
   } );

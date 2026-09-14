@@ -5,6 +5,28 @@
 ( function() {
   'use strict';
 
+  function injectFaqSchemas() {
+    var faqContainers = document.querySelectorAll( '.mcp-faq-wrapper[data-schema]' );
+    faqContainers.forEach( function( container ) {
+      var schemaJson = container.getAttribute( 'data-schema' );
+      if ( ! schemaJson ) return;
+      // Avoid duplicate injection
+      var existingId = 'mcp-faq-schema-' + Array.prototype.indexOf.call( document.querySelectorAll( '.mcp-faq-wrapper[data-schema]' ), container );
+      if ( document.getElementById( existingId ) ) return;
+      try {
+        // Validate it's valid JSON before injecting
+        JSON.parse( schemaJson );
+        var script = document.createElement( 'script' );
+        script.type = 'application/ld+json';
+        script.id = existingId;
+        script.textContent = schemaJson;
+        document.head.appendChild( script );
+      } catch ( e ) {
+        // Invalid JSON — skip silently
+      }
+    } );
+  }
+
   function initFaqBlocks() {
     var faqContainers = document.querySelectorAll( '.mcp-faq-wrapper' );
 
@@ -97,9 +119,14 @@
     }
   }
 
-  if ( document.readyState === 'loading' ) {
-    document.addEventListener( 'DOMContentLoaded', initFaqBlocks );
-  } else {
+  function init() {
+    injectFaqSchemas();
     initFaqBlocks();
+  }
+
+  if ( document.readyState === 'loading' ) {
+    document.addEventListener( 'DOMContentLoaded', init );
+  } else {
+    init();
   }
 } )();

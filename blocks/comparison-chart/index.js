@@ -1104,21 +1104,38 @@
                 el(
                   'tr',
                   null,
-                  el( 'td', null ),
-                  items.map( function( item ) {
+                  el( 'th', { className: 'mcp-cc-row-label mcp-cc-tfoot-label' } ),
+                  items.map( function( item, colIdx ) {
                     var isWinner = highlightedColId === item.id;
                     return el(
                       'td',
                       { key: item.id, className: isWinner ? 'is-highlighted' : '' },
                       el(
-                        'span',
-                        { className: 'mcp-cc-btn' },
-                        item.buttonText || __( 'Check Price', 'my-custom-plugin' )
+                        'div',
+                        { className: 'mcp-cc-btn-editor-wrap' },
+                        el( RichText, {
+                          tagName: 'span',
+                          className: 'mcp-cc-btn',
+                          value: item.buttonText,
+                          placeholder: __( 'Check Price', 'my-custom-plugin' ),
+                          onChange: function( val ) { updateItem( colIdx, 'buttonText', val ); }
+                        } ),
+                        el(
+                          'button',
+                          {
+                            type: 'button',
+                            className: 'mcp-cc-link-btn' + ( item.buttonUrl && item.buttonUrl !== '#' ? ' has-url' : '' ),
+                            title: __( 'Edit Button Link & Options', 'my-custom-plugin' ),
+                            onClick: function() { setLinkModal( { isOpen: true, colIndex: colIdx } ); }
+                          },
+                          '🔗'
+                        )
                       )
                     );
                   } )
                 )
               )
+
             )
           ),
 
@@ -1443,7 +1460,7 @@
               el(
                 'tr',
                 null,
-                el( 'td', null ),
+                el( 'th', { className: 'mcp-cc-row-label mcp-cc-tfoot-label' } ),
                 items.map( function( item ) {
                   var isWinner = highlightedColId === item.id;
                   var relAttrs = [];

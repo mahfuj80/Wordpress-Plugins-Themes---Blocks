@@ -152,7 +152,6 @@
 }
 
 /* Sticky First Column (Feature Labels) on Horizontal Scroll */
-.mcp-cc-table.has-sticky-first-col thead th.mcp-cc-col-label,
 .mcp-cc-table.has-sticky-first-col tbody th.mcp-cc-row-label {
   position: sticky;
   left: 0;
@@ -160,8 +159,12 @@
   background: var(--mcp-cc-card-bg, #ffffff);
 }
 
+/* Top-left corner cell must use header-bg (not card-bg) to preserve theme color */
 .mcp-cc-table.has-sticky-first-col thead th.mcp-cc-col-label {
+  position: sticky;
+  left: 0;
   z-index: 25;
+  background: var(--mcp-cc-header-bg, #f8fafc);
 }
 
 .mcp-cc-table.has-sticky-first-col tbody th.mcp-cc-row-label::after {
@@ -687,16 +690,49 @@
 }
 
 /* Bottom CTA Row */
+.mcp-cc-table tfoot th.mcp-cc-tfoot-label {
+  padding: 1.25rem 1.25rem;
+  background: var(--mcp-cc-card-bg, #ffffff);
+  border-top: 1px solid var(--mcp-cc-border, #e2e8f0);
+  border-right: 1px solid var(--mcp-cc-border, #e2e8f0);
+  border-bottom: none;
+  border-left: none;
+  text-align: left;
+}
+
 .mcp-cc-table tfoot td {
   padding: 1.25rem 1rem;
   background: var(--mcp-cc-header-bg, #f8fafc);
   border-top: 2px solid var(--mcp-cc-border, #e2e8f0);
 }
 
+.mcp-cc-table tfoot td:last-child {
+  border-right: none;
+}
+
 .mcp-cc-table tfoot td.is-highlighted {
   border-left: 2px solid var(--mcp-cc-highlight-border, #2563eb);
   border-right: 2px solid var(--mcp-cc-highlight-border, #2563eb);
   border-bottom: 4px solid var(--mcp-cc-highlight-border, #2563eb);
+}
+
+/* Sticky tfoot label (left cell) when sticky-first-col is active */
+.mcp-cc-table.has-sticky-first-col tfoot th.mcp-cc-tfoot-label {
+  position: sticky;
+  left: 0;
+  z-index: 25;
+  background: var(--mcp-cc-card-bg, #ffffff);
+}
+
+.mcp-cc-table.has-sticky-first-col tfoot th.mcp-cc-tfoot-label::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.06), transparent);
+  pointer-events: none;
 }
 
 /* Row Filter Animation (Hide identical rows when Differences filter is active) */
