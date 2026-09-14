@@ -3,7 +3,7 @@
  * Plugin Name:       Review & Affiliate Blocks Suite
  * Plugin URI:        https://example.com/review-affiliate-blocks
  * Description:       A modern suite of Gutenberg blocks for review sites: Tables, Callouts (Disclosures & Logs), Verification Trust Badges, and Quick Picks Grids.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Author:            Mahfujur Rahman
  * License:           GPL-2.0+
  * Text Domain:       my-custom-plugin
