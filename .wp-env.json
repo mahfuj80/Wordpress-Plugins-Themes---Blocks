@@ -2,5 +2,8 @@
     "plugins": [
         "."
     ],
-    "testsEnvironment": false
+    "testsEnvironment": false,
+    "themes": [
+        "../Wordpress-Custom-Theme/"
+    ]
 }
