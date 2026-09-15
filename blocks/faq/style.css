@@ -65,15 +65,24 @@
    FAQ Items Container
    -------------------------------------------------------------------------- */
 .mcp-faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mcp-faq-gap, 14px);
-  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: var(--mcp-faq-gap, 14px) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Base Item Structure */
 .mcp-faq-item {
-  position: relative;
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -165,46 +174,108 @@
 
 /* --------------------------------------------------------------------------
    Accordion Trigger Button & Question Text
+   Bulletproof isolation against theme button styles (Astra, Kadence, GeneratePress, etc.)
    -------------------------------------------------------------------------- */
+.mcp-faq-wrapper button.mcp-faq-trigger,
+.mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger,
+.entry-content .mcp-faq-wrapper button.mcp-faq-trigger,
+.entry-content .mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger,
+.post-content .mcp-faq-wrapper button.mcp-faq-trigger,
+.wp-block-post-content .mcp-faq-wrapper button.mcp-faq-trigger,
+button.mcp-faq-trigger,
 .mcp-faq-trigger {
+  all: unset !important;
   display: flex !important;
-  align-items: center;
-  justify-content: space-between;
+  align-items: center !important;
+  justify-content: space-between !important;
   width: 100% !important;
-  padding: 18px 22px;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 18px 22px !important;
   background: transparent !important;
-  border: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
   box-shadow: none !important;
-  cursor: pointer;
+  cursor: pointer !important;
   text-align: left !important;
-  font: inherit;
-  gap: 16px;
-  border-radius: inherit;
-  color: inherit;
-  user-select: none;
-  -webkit-appearance: none;
-  appearance: none;
-  outline: none;
-  transition: background-color 0.2s ease;
+  font: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  gap: 16px !important;
+  border-radius: inherit !important;
+  color: inherit !important;
+  user-select: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  outline: none !important;
   margin: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  line-height: 1.45 !important;
+  transition: background-color 0.2s ease !important;
 }
 
+/* Neutralize all theme button :hover, :focus, :active styling */
+.mcp-faq-wrapper button.mcp-faq-trigger:hover,
+.mcp-faq-wrapper button.mcp-faq-trigger:focus,
+.mcp-faq-wrapper button.mcp-faq-trigger:active,
+.mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger:hover,
+.mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger:focus,
+.mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger:active,
+.entry-content .mcp-faq-wrapper button.mcp-faq-trigger:hover,
+.entry-content .mcp-faq-wrapper button.mcp-faq-trigger:focus,
+.entry-content .mcp-faq-wrapper button.mcp-faq-trigger:active,
+.entry-content .mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger:hover,
+.entry-content .mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger:focus,
+.entry-content .mcp-faq-wrapper .mcp-faq-item button.mcp-faq-trigger:active,
+.post-content .mcp-faq-wrapper button.mcp-faq-trigger:hover,
+.post-content .mcp-faq-wrapper button.mcp-faq-trigger:focus,
+.post-content .mcp-faq-wrapper button.mcp-faq-trigger:active,
+.wp-block-post-content .mcp-faq-wrapper button.mcp-faq-trigger:hover,
+.wp-block-post-content .mcp-faq-wrapper button.mcp-faq-trigger:focus,
+.wp-block-post-content .mcp-faq-wrapper button.mcp-faq-trigger:active,
+button.mcp-faq-trigger:hover,
+button.mcp-faq-trigger:focus,
+button.mcp-faq-trigger:active,
+.mcp-faq-trigger:hover,
+.mcp-faq-trigger:focus,
+.mcp-faq-trigger:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  outline: none !important;
+  transform: none !important;
+  text-decoration: none !important;
+}
+
+.mcp-faq-wrapper button.mcp-faq-trigger:focus-visible,
 .mcp-faq-trigger:focus-visible {
-  outline: 2px solid var(--mcp-faq-accent, #2563eb);
-  outline-offset: 2px;
+  outline: 2px solid var(--mcp-faq-accent, #2563eb) !important;
+  outline-offset: 2px !important;
 }
 
 .mcp-faq-question {
-  flex: 1;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--mcp-faq-title-color, #0f172a);
-  transition: color 0.2s ease;
+  flex: 1 !important;
+  display: block !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  color: var(--mcp-faq-title-color, #0f172a) !important;
+  transition: color 0.2s ease !important;
 }
 
 .mcp-faq-item.mcp-is-open .mcp-faq-question {
-  color: var(--mcp-faq-title-color, #0f172a);
+  color: var(--mcp-faq-title-color, #0f172a) !important;
 }
 
 /* --------------------------------------------------------------------------
