@@ -1,10 +1,11 @@
 <?php
 /**
  * Plugin Name:       Review & Affiliate Blocks Suite
- * Plugin URI:        https://example.com/review-affiliate-blocks
+ * Plugin URI:        https://github.com/mahfuj80/Wordpress-Plugins-Themes---Blocks
  * Description:       A modern suite of Gutenberg blocks for review sites: Tables, Callouts (Disclosures & Logs), Verification Trust Badges, and Quick Picks Grids.
  * Version:           1.1.3
  * Author:            Mahfujur Rahman
+ * Author URI:        https://github.com/mahfuj80
  * License:           GPL-2.0+
  * Text Domain:       my-custom-plugin
  */
