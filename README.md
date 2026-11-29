@@ -71,6 +71,6 @@ blocks/
 ## Author
 
 **Mahfujur Rahman**, Senior Full Stack Developer & Software Architect
-[LinkedIn](https://www.linkedin.com/in/mahfuj80/) · [GitHub](https://github.com/mahfuj80) · [Portfolio](https://mahfujur-rahman-b856b.web.app/)
+[LinkedIn](https://www.linkedin.com/in/mahfuj80/) · [GitHub](https://github.com/mahfuj80) · [Portfolio](https://mahfujurrahman.web.app/)
 
 Need custom Gutenberg blocks or a WordPress plugin built for your site? Get in touch on LinkedIn.
